@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-054736-7F0D-BenfieldLippardStableExceptionSetRatio",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $k\\ge 2$ and each positive integer $j$, define the set of missing positive offsets\n$$E_{k,j}=\\left\\{s\\in\\mathbb{Z}_{>0}:\\nexists\\,(x_1,\\ldots,x_j)\\in\\mathbb{Z}_{>0}^{j},\\ j+s=\\sum_{i=1}^{j}x_i^k\\right\\}.$$\nLet $B_k$ be the stable finite set of missing positive offsets. There is a positive integer $J_k$ such that $B_k=E_{k,j}$ for every $j\\ge J_k$. Define\n$$a_k=\\max B_k,\\qquad b_k=|B_k|.$$\nProve the conjecture\n$$\\lim_{k\\to\\infty}\\frac{a_k}{b_k}=2.$$",
+          "title": "Benfield–Lippard Conjecture 10.3 on the ratio of the maximum to the size of stable exception sets",
+          "value": "Determines the conjectured asymptotic relation between the largest permanently missing positive offset and the number of such offsets for exact sums of positive powers as the exponent grows."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 2$ 和每个正整数 $j$，定义正偏移例外集\n$$E_{k,j}=\\left\\{s\\in\\mathbb{Z}_{>0}:\\nexists\\,(x_1,\\ldots,x_j)\\in\\mathbb{Z}_{>0}^{j},\\ j+s=\\sum_{i=1}^{j}x_i^k\\right\\}.$$\n设 $B_k$ 为正偏移例外集的有限稳定值，即存在正整数 $J_k$，使得对每个 $j\\ge J_k$ 都有 $B_k=E_{k,j}$。定义\n$$a_k=\\max B_k,\\qquad b_k=|B_k|.$$\n证明猜想\n$$\\lim_{k\\to\\infty}\\frac{a_k}{b_k}=2.$$",
+          "title": "Benfield–Lippard 猜想 10.3：稳定例外集最大元与基数之比",
+          "value": "确定指数增长时，正整数幂的定项和所对应的稳定例外集中最大正偏移量与例外数目之间的猜想渐近关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Brennan Benfield",
+          "Oliver Lippard"
+        ],
+        "locator": "Section Ten, subsection One, Conjecture Ten dot Three, printed page ten. See also the introduction, printed page two, and Section Ten, subsection Two, printed page eleven, for the stable set definition.",
+        "path": "README.md",
+        "prior_credit": "Benfield and Lippard explicitly state the conjecture. The paper credits A. A. Zenkin with the fixed-length cofiniteness theorem in the introduction and describes stabilization of positive offsets in Section Ten, subsection Two.",
+        "revision": "543f47ff9cb6ebd585846ce8d1866b7cec04f695",
+        "sha256": "88eb98febad25ecc0f4987b43cf6494278f886ebb7562fb2c6c7174134b35e1b"
+      },
+      "state": "preparing",
+      "target_digest": "1afe2610b79aa3af8e1aa90447af9cff09a27e0e4e4f2f1837b728bdcba2dff9"
+    }
+  }
 }
