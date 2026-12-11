@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Offset zero is excluded and the integer equal to the length is represented by the tuple consisting entirely of ones.",
+      "clause": "positive-offset-exception-set",
+      "conclusion": "An offset belongs to the set exactly when it is positive and the associated integer has no exact-length representation by positive powers.",
+      "definitions": "Adding the offset to the length recovers the original integer. A function on the finite index type encodes an ordered tuple of that length.",
+      "dependencies": "Relabeling the index starting at zero matches the finite sum to the sum over the tuple.",
+      "hypotheses": "The exponent is a natural number at least two. Each base is positive and may repeat.",
+      "nonvacuity": "Offset one is missing for each positive length, since the least positive increment for the specified exponents is at least three.",
+      "quantifiers": "The exception predicate considers every positive offset. Its negated existence ranges over all tuples with the prescribed number of entries.",
+      "scope_and_credit": "The introduction on printed page two and the shifted sets in subsection Two of Section Ten supply the representation predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length equal to the threshold is included. The set of missing offsets at smaller lengths may be infinite.",
+      "clause": "finite-stabilization",
+      "conclusion": "The equality identifies the entire stable set with the complete positive offset exception set at each length in the tail.",
+      "definitions": "The stable set is the eventual value of the full shifted positive exception sets defined at the opening of subsection Two of Section Ten.",
+      "dependencies": "Theorem One dot One credits Zenkin for fixed-length cofiniteness. The fixed Trureturing declaration for Conjecture Ten dot Five gives the required finite stabilization.",
+      "hypotheses": "Each stable set is finite and the positive threshold is only required to witness eventual equality.",
+      "nonvacuity": "A positive threshold gives an actual length at which to compare the sets. Offset one belongs to the exception set at that length.",
+      "quantifiers": "For every exponent from two onward a positive threshold, which may depend on that exponent, works for every length at or above it.",
+      "scope_and_credit": "Benfield and Lippard define the eventual set and use it to state the ratio conjecture, independently of the adjacent count oscillation conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton the maximum is its single member and the cardinality is one, so both definitions remain meaningful.",
+      "clause": "maximum-and-cardinality",
+      "conclusion": "The numerator is the largest member and the denominator is the number of members of the same stable set, as defined on printed page ten.",
+      "definitions": "The greatest-element predicate requires membership and an upper bound for all members. The natural cardinality in the final quotient is the finite count.",
+      "dependencies": "Finiteness in the preceding clause makes the natural set cardinality equal to the ordinary finite count used in the paper.",
+      "hypotheses": "The finite stable set contains offset one, so its maximum exists and its cardinality is positive.",
+      "nonvacuity": "The greatest-element predicate itself places the chosen maximum in the set. The offset one argument also gives an explicit member.",
+      "quantifiers": "At each exponent at least two the chosen natural number is the maximum and the cardinality is taken from the same set.",
+      "scope_and_credit": "The opening paragraph of subsection One of Section Ten introduces both statistics. Table Two lists their initial values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exponent two the smallest positive increase is three. At the first admissible length one the same lower bound applies.",
+      "clause": "positive-denominator",
+      "conclusion": "The defining Lean predicate implies membership of offset one and therefore positivity of the denominator cast to the reals in the relevant range.",
+      "definitions": "Offset one corresponds to the integer one above the all-ones sum. Its membership makes the finite cardinality at least one.",
+      "dependencies": "The argument uses the positive power-sum predicate, equality at the threshold and finite cardinality.",
+      "hypotheses": "A base greater than one contributes at least the power of two and increases the sum by at least three beyond its baseline term.",
+      "nonvacuity": "All ones give offset zero. Changing any base gives an increase of at least three, so offset one proves nonemptiness.",
+      "quantifiers": "Offset one is absent from the representations for every positive length at each exponent at least two. The threshold equality transfers membership to the stable set.",
+      "scope_and_credit": "The frozen manuscript records this consequence of the original positive-base convention to make the quotient meaningful.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices zero and one lie in a finite prefix. Every sufficiently large natural exponent lies in the specified range.",
+      "clause": "ratio-limit",
+      "conclusion": "The maximum divided by the cardinality converges to exactly two, matching the fraction, the limit variable and the direction of Conjecture Ten dot Three.",
+      "definitions": "The limit uses the natural at-top filter and the real neighborhood of two. Both the maximum and finite cardinality are cast to the reals.",
+      "dependencies": "The limit uses the stabilization and extremum data. Table Two provides initial values of the two statistics.",
+      "hypotheses": "The quotient is defined throughout the relevant tail because the stable set has a maximum and positive finite cardinality.",
+      "nonvacuity": "Eventual equality forces a unique stable set for each admissible exponent and its greatest element is uniquely determined.",
+      "quantifiers": "The limit is along the entire natural exponent tail. Every positive real tolerance applies to every sufficiently large exponent.",
+      "scope_and_credit": "Brennan Benfield and Oliver Lippard state the ratio limit as Conjecture Ten dot Three. Conjecture Ten dot Five addresses strict changes of the count sequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0cd3c1a38741be60ccccb82561951dcc7ede850c88be0e1b4fa85de9894075ee",
+  "repository": "lean4human/L4H-20261211-054736-7F0D-BenfieldLippardStableExceptionSetRatio",
+  "reviewer_operation": "site-review-MI43JXdl04YuCCD0PXGChE2UrAquJg1gU3RT0To6wcg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses jointly track the full ratio conjecture in the fixed March 2025 preprint. They identify exactly which positive offsets are missing at a given exponent and positive length, impose eventual equality to a finite set at every admissible exponent, and give the maximum and finite cardinality of that set. The offset one makes the denominator positive. The real quotient tends to two along all natural exponents, with the finite prefix outside the source range.",
+  "source_digest": "88eb98febad25ecc0f4987b43cf6494278f886ebb7562fb2c6c7174134b35e1b",
+  "target_id": "proposition"
+}

@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $k\\ge 2$ and each positive integer $j$, define the set of missing positive offsets\n$$E_{k,j}=\\left\\{s\\in\\mathbb{Z}_{>0}:\\nexists\\,(x_1,\\ldots,x_j)\\in\\mathbb{Z}_{>0}^{j},\\ j+s=\\sum_{i=1}^{j}x_i^k\\right\\}.$$",
+      "id": "positive-offset-exception-set",
+      "lean_fragment": "        B k = {s : ℕ | 0 < s ∧\n          ¬ (∃ f : Fin j → ℕ, (∀ i, 0 < f i) ∧ j + s = ∑ i, f i ^ k)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B_k$ be the stable finite set of missing positive offsets. There is a positive integer $J_k$ such that $B_k=E_{k,j}$ for every $j\\ge J_k$.",
+      "id": "finite-stabilization",
+      "lean_fragment": "  ∃ (B : ℕ → Set ℕ) (a : ℕ → ℕ),\n    (∀ k : ℕ, 2 ≤ k →\n      (B k).Finite ∧ IsGreatest (B k) (a k) ∧\n      ∃ J : ℕ, 1 ≤ J ∧ ∀ j : ℕ, J ≤ j →\n        B k = {s : ℕ | 0 < s ∧\n          ¬ (∃ f : Fin j → ℕ, (∀ i, 0 < f i) ∧ j + s = ∑ i, f i ^ k)}) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define\n$$a_k=\\max B_k,\\qquad b_k=|B_k|.$$",
+      "id": "maximum-and-cardinality",
+      "lean_fragment": "      (B k).Finite ∧ IsGreatest (B k) (a k) ∧\n      ∃ J : ℕ, 1 ≤ J ∧ ∀ j : ℕ, J ≤ j →\n        B k = {s : ℕ | 0 < s ∧\n          ¬ (∃ f : Fin j → ℕ, (∀ i, 0 < f i) ∧ j + s = ∑ i, f i ^ k)}) ∧\n    Filter.Tendsto (fun k : ℕ => (a k : ℝ) / ((B k).ncard : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all the specified $k$ and $j$, the offset $1$ belongs to $E_{k,j}$, since the smallest increase above the sum of all ones is $2^k-1\\ge 3$. Hence $B_k$ is nonempty and $b_k>0$.",
+      "id": "positive-denominator",
+      "lean_fragment": "      ∃ J : ℕ, 1 ≤ J ∧ ∀ j : ℕ, J ≤ j →\n        B k = {s : ℕ | 0 < s ∧\n          ¬ (∃ f : Fin j → ℕ, (∀ i, 0 < f i) ∧ j + s = ∑ i, f i ^ k)}) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the conjecture\n$$\\lim_{k\\to\\infty}\\frac{a_k}{b_k}=2.$$",
+      "id": "ratio-limit",
+      "lean_fragment": "    Filter.Tendsto (fun k : ℕ => (a k : ℝ) / ((B k).ncard : ℝ))\n      Filter.atTop (𝓝 (2 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-543f47ff9cb6ebd585846ce8d1866b7cec04f695",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the conjecture that the largest missing offset divided by the number of missing offsets tends to two as the integer exponent grows. It specifies exact summand counts, finite stabilization and the real quotient.",
+      "credit": "Brennan Benfield and Oliver Lippard pose this conjecture on printed page ten of the March 2025 version of Integers that are not the sum of positive powers. They credit A. A. Zenkin for cofiniteness at each sufficiently large fixed length and describe stabilization on printed page eleven.",
+      "motivation": "For each exponent, exact sums of positive powers leave a finite set of permanently missing positive offsets. Their number and their largest value describe different aspects of that set as the exponent grows.",
+      "statement": "For each integer $k\\ge 2$ and each positive integer $j$, define the set of missing positive offsets\n$$E_{k,j}=\\left\\{s\\in\\mathbb{Z}_{>0}:\\nexists\\,(x_1,\\ldots,x_j)\\in\\mathbb{Z}_{>0}^{j},\\ j+s=\\sum_{i=1}^{j}x_i^k\\right\\}.$$\nLet $B_k$ be the stable finite set of missing positive offsets. There is a positive integer $J_k$ such that $B_k=E_{k,j}$ for every $j\\ge J_k$. Define\n$$a_k=\\max B_k,\\qquad b_k=|B_k|.$$\nProve the conjecture\n$$\\lim_{k\\to\\infty}\\frac{a_k}{b_k}=2.$$",
+      "title": "Benfield–Lippard Conjecture 10.3 on the ratio of the maximum to the size of stable exception sets"
+    },
+    "zh": {
+      "contribution": "命题形式化了比值随指数趋向无穷而收敛至二的猜想，分子是稳定例外集的最大元，分母是同一集合的基数。命题保留确切项数、有限稳定性和实数除法。",
+      "credit": "布伦南·本菲尔德与奥利弗·利帕德在二〇二五年三月版论文印刷页第十页提出本猜想，并在第十一页描述稳定集合。引言把足够大的固定项数下仅有有限个例外的定理归功于泽恩金。",
+      "motivation": "对每个指数，固定项数的正整数幂之和有一个最终稳定的有限正偏移例外集。最大缺失偏移和缺失偏移总数描述了该集合随指数变化的大小特征。",
+      "statement": "对每个整数 $k\\ge 2$ 和每个正整数 $j$，定义正偏移例外集\n$$E_{k,j}=\\left\\{s\\in\\mathbb{Z}_{>0}:\\nexists\\,(x_1,\\ldots,x_j)\\in\\mathbb{Z}_{>0}^{j},\\ j+s=\\sum_{i=1}^{j}x_i^k\\right\\}.$$\n设 $B_k$ 为正偏移例外集的有限稳定值，即存在正整数 $J_k$，使得对每个 $j\\ge J_k$ 都有 $B_k=E_{k,j}$。定义\n$$a_k=\\max B_k,\\qquad b_k=|B_k|.$$\n证明猜想\n$$\\lim_{k\\to\\infty}\\frac{a_k}{b_k}=2.$$",
+      "title": "Benfield–Lippard 猜想 10.3：稳定例外集最大元与基数之比"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-054736-7F0D-BenfieldLippardStableExceptionSetRatio",
+  "review_scope": {
+    "boundary_cases": "The exponent two and the length at the stabilization threshold are included. Offset zero is excluded by positivity and is represented at every positive length by ones.",
+    "correspondence": {
+      "conclusion": "The natural exponent sequence of real quotients of maximum by cardinality converges to two.",
+      "correspondence": "A finite tuple becomes a function on the length index, absence of a tuple becomes negated existence, stable equality holds at each length in the tail, and the resulting real quotient tends to two.",
+      "definitions": "The introduction defines exact positive power representations, and the opening of subsection Two of Section Ten defines the stable set as the eventual positive-offset set.",
+      "hypotheses": "Exponents range from two upward through the integers, lengths are positive integers, and all summands are positive integer powers with a common exponent and with repetition allowed.",
+      "reviewer": "site-review-MI43JXdl04YuCCD0PXGChE2UrAquJg1gU3RT0To6wcg",
+      "scope": "The target covers the independently stated Conjecture Ten dot Three over all exponents. The article separately states restricted-index identities, parity and cardinality oscillation.",
+      "source_statement": "Printed page ten of the fixed preprint gives Conjecture Ten dot Three as convergence to two of the largest stable missing offset divided by the stable set size."
+    },
+    "dependencies": "The Lean text imports Mathlib and uses finite sums, greatest elements, set cardinality, real coercions and filter convergence. Eventual equality determines the stable set uniquely in the relevant range.",
+    "domains": "Exponents, lengths, bases and offsets are natural numbers under the stated bounds. The maximum and cardinality are converted to real numbers for the quotient.",
+    "nonvacuity": "Offset one belongs to the exception set for each positive length because the minimum nonzero increase over the all-ones sum is at least three. The stable set has positive finite cardinality.",
+    "preparer": "site-publication-543f47ff9cb6ebd585846ce8d1866b7cec04f695",
+    "reviewer": "site-review-MI43JXdl04YuCCD0PXGChE2UrAquJg1gU3RT0To6wcg",
+    "source_sha256": "88eb98febad25ecc0f4987b43cf6494278f886ebb7562fb2c6c7174134b35e1b",
+    "target_digest": "1afe2610b79aa3af8e1aa90447af9cff09a27e0e4e4f2f1837b728bdcba2dff9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Brennan Benfield",
+      "Oliver Lippard"
+    ],
+    "locator": "Section Ten, subsection One, Conjecture Ten dot Three, printed page ten. See also the introduction, printed page two, and Section Ten, subsection Two, printed page eleven, for the stable set definition.",
+    "path": "README.md",
+    "prior_credit": "Benfield and Lippard explicitly state the conjecture. The paper credits A. A. Zenkin with the fixed-length cofiniteness theorem in the introduction and describes stabilization of positive offsets in Section Ten, subsection Two.",
+    "revision": "543f47ff9cb6ebd585846ce8d1866b7cec04f695",
+    "sha256": "88eb98febad25ecc0f4987b43cf6494278f886ebb7562fb2c6c7174134b35e1b"
+  },
+  "source_digest": "88eb98febad25ecc0f4987b43cf6494278f886ebb7562fb2c6c7174134b35e1b",
+  "sources": {
+    "README.md": {
+      "sha256": "88eb98febad25ecc0f4987b43cf6494278f886ebb7562fb2c6c7174134b35e1b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Topology\n\ndef wishpool_target_prop : Prop :=\n  ∃ (B : ℕ → Set ℕ) (a : ℕ → ℕ),\n    (∀ k : ℕ, 2 ≤ k →\n      (B k).Finite ∧ IsGreatest (B k) (a k) ∧\n      ∃ J : ℕ, 1 ≤ J ∧ ∀ j : ℕ, J ≤ j →\n        B k = {s : ℕ | 0 < s ∧\n          ¬ (∃ f : Fin j → ℕ, (∀ i, 0 < f i) ∧ j + s = ∑ i, f i ^ k)}) ∧\n    Filter.Tendsto (fun k : ℕ => (a k : ℝ) / ((B k).ncard : ℝ))\n      Filter.atTop (𝓝 (2 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "1afe2610b79aa3af8e1aa90447af9cff09a27e0e4e4f2f1837b728bdcba2dff9"
+  },
+  "target_id": "proposition"
+}
