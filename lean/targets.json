@@ -24,6 +24,30 @@
           "value": "确定指数增长时，正整数幂的定项和所对应的稳定例外集中最大正偏移量与例外数目之间的猜想渐近关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The exponent two and the length at the stabilization threshold are included. Offset zero is excluded by positivity and is represented at every positive length by ones.",
+        "correspondence": {
+          "conclusion": "The natural exponent sequence of real quotients of maximum by cardinality converges to two.",
+          "correspondence": "A finite tuple becomes a function on the length index, absence of a tuple becomes negated existence, stable equality holds at each length in the tail, and the resulting real quotient tends to two.",
+          "definitions": "The introduction defines exact positive power representations, and the opening of subsection Two of Section Ten defines the stable set as the eventual positive-offset set.",
+          "hypotheses": "Exponents range from two upward through the integers, lengths are positive integers, and all summands are positive integer powers with a common exponent and with repetition allowed.",
+          "reviewer": "site-review-MI43JXdl04YuCCD0PXGChE2UrAquJg1gU3RT0To6wcg",
+          "scope": "The target covers the independently stated Conjecture Ten dot Three over all exponents. The article separately states restricted-index identities, parity and cardinality oscillation.",
+          "source_statement": "Printed page ten of the fixed preprint gives Conjecture Ten dot Three as convergence to two of the largest stable missing offset divided by the stable set size."
+        },
+        "dependencies": "The Lean text imports Mathlib and uses finite sums, greatest elements, set cardinality, real coercions and filter convergence. Eventual equality determines the stable set uniquely in the relevant range.",
+        "domains": "Exponents, lengths, bases and offsets are natural numbers under the stated bounds. The maximum and cardinality are converted to real numbers for the quotient.",
+        "evidence": {
+          "audit_sha256": "9d88977c7ef7ffb6cd3fbc22ae3ceadf406c895adc7cf0235c9fef42ae939115",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0cd3c1a38741be60ccccb82561951dcc7ede850c88be0e1b4fa85de9894075ee"
+        },
+        "nonvacuity": "Offset one belongs to the exception set for each positive length because the minimum nonzero increase over the all-ones sum is at least three. The stable set has positive finite cardinality.",
+        "preparer": "site-publication-543f47ff9cb6ebd585846ce8d1866b7cec04f695",
+        "reviewer": "site-review-MI43JXdl04YuCCD0PXGChE2UrAquJg1gU3RT0To6wcg",
+        "source_sha256": "88eb98febad25ecc0f4987b43cf6494278f886ebb7562fb2c6c7174134b35e1b",
+        "target_digest": "1afe2610b79aa3af8e1aa90447af9cff09a27e0e4e4f2f1837b728bdcba2dff9"
+      },
       "source": {
         "authors": [
           "Brennan Benfield",
@@ -35,7 +59,7 @@
         "revision": "543f47ff9cb6ebd585846ce8d1866b7cec04f695",
         "sha256": "88eb98febad25ecc0f4987b43cf6494278f886ebb7562fb2c6c7174134b35e1b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1afe2610b79aa3af8e1aa90447af9cff09a27e0e4e4f2f1837b728bdcba2dff9"
     }
   }
